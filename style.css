@@ -1,0 +1,88 @@
+@font-face { font-family: "Great Vibes"; src: url("./fonts/GreatVibes.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: Cormorant; src: url("./fonts/CormorantGaramond.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: Cormorant; src: url("./fonts/CormorantGaramond-Italic.woff2") format("woff2"); font-style: italic; font-weight: 300 700; font-display: swap; }
+
+:root {
+  --merlot: #751629;
+  background: #26040c;
+  color: #43261e;
+  font: 500 20px/1.35 Cormorant, Georgia, serif;
+  -webkit-text-size-adjust: 100%;
+}
+* { box-sizing: border-box; }
+body, h1, h2, p { margin: 0; }
+[hidden] { display: none !important; }
+
+.table { position: fixed; inset: 0; z-index: -1; }
+.table img { width: 100%; height: 100%; object-fit: cover; }
+main { min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 24px 16px; }
+
+.card {
+  position: relative;
+  width: min(100%, 480px);
+  padding: 84px 44px 40px;
+  text-align: center;
+  background: url("./art/grain.svg"), radial-gradient(ellipse at 42% 40%, #fffcf6, #fbf3e4 78%, #f3e6cf);
+  box-shadow: 0 1px 0 #d9c39b, 0 8px 20px #1b000755, 0 28px 64px #11000699;
+  margin-top: 48px;
+}
+.card::before { content: ""; position: absolute; inset: 12px; border: 1px solid #b98a4a80; pointer-events: none; }
+.seal {
+  position: absolute;
+  top: -52px;
+  left: 50%;
+  width: 116px;
+  height: 116px;
+  margin-left: -58px;
+  filter: drop-shadow(0 5px 7px #2b000a80);
+}
+h1, h2 { font: 400 46px/1.12 "Great Vibes", cursive; color: var(--merlot); outline: none; }
+.lead { margin-top: 14px; font-size: 22px; font-style: italic; }
+.lead strong { font-weight: 600; font-style: normal; overflow-wrap: anywhere; }
+
+form { margin-top: 26px; text-align: left; }
+label { display: block; font-size: 18px; }
+input {
+  width: 100%;
+  height: 52px;
+  margin-top: 6px;
+  padding: 0 14px;
+  border: 1px solid #a27a45;
+  border-radius: 3px;
+  background: #fffdf8;
+  color: #35190f;
+  font: 500 20px Cormorant, Georgia, serif;
+}
+input:focus-visible { outline: 2px solid var(--merlot); outline-offset: 1px; }
+input[aria-invalid="true"] { border-color: #a5142c; }
+#error { min-height: 27px; padding-top: 3px; font-size: 18px; line-height: 24px; color: #a5142c; }
+button { font: 600 21px Cormorant, Georgia, serif; cursor: pointer; touch-action: manipulation; }
+form button {
+  width: 100%;
+  height: 54px;
+  margin-top: 5px;
+  border: 0;
+  border-radius: 3px;
+  background: var(--merlot);
+  color: #ffe8ba;
+  box-shadow: inset 0 0 0 1px #f9d69255, 0 4px 12px #3a000c40;
+  transition: background .2s;
+}
+form button:hover { background: #8a1c33; }
+form button:active { background: #5f1020; }
+form button:disabled { cursor: default; opacity: .75; }
+button:focus-visible { outline: 2px solid var(--merlot); outline-offset: 3px; }
+.fix { margin-top: 18px; padding: 8px; border: 0; background: none; color: var(--merlot); font-size: 18px; text-decoration: underline; text-underline-offset: 4px; }
+#note { margin-top: 16px; font-size: 17px; line-height: 1.3; color: #6b4a3c; }
+.signed { margin-top: 22px; font: 400 36px/1.2 "Great Vibes", cursive; color: var(--merlot); }
+
+.sealed .seal { animation: stamp .5s cubic-bezier(.3, 0, .2, 1); }
+.sealed .thanks { animation: appear .5s .2s backwards; }
+@keyframes stamp { 0% { transform: translateY(-46px) scale(1.25); opacity: 0; } 60% { transform: scale(.95); opacity: 1; } 100% { transform: none; } }
+@keyframes appear { from { opacity: 0; } }
+
+@media (max-width: 420px) {
+  .card { padding: 76px 28px 30px; }
+  h1, h2 { font-size: 40px; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

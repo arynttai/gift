@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#26040c">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Для вас есть подарок</title>
+  <link rel="icon" href="./art/seal.webp">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./gift.js"></script>
+</head>
+<body>
+  <picture class="table" aria-hidden="true">
+    <source media="(max-aspect-ratio: 9/10)" srcset="./art/winter.webp">
+    <img src="./art/table.webp" alt="">
+  </picture>
+  <main>
+    <section class="card">
+      <img class="seal" src="./art/seal.webp" alt="" width="440" height="440">
+      <div class="ask">
+        <h1>Для вас есть подарок</h1>
+        <p class="lead">Оставьте почту, и я его отправлю.</p>
+        <form novalidate>
+          <label for="email">Ваша почта</label>
+          <input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" required aria-describedby="error note">
+          <p id="error" role="alert"></p>
+          <button type="submit">Отправить</button>
+        </form>
+        <p id="note">Адрес увижу только я. Он нужен, чтобы отправить подарок.</p>
+      </div>
+      <div class="thanks" hidden>
+        <h2 tabindex="-1">Спасибо!</h2>
+        <p class="lead">Подарок придёт на&nbsp;почту<br><strong></strong></p>
+        <button class="fix" type="button">Исправить адрес</button>
+      </div>
+      <p class="signed">Акма</p>
+    </section>
+  </main>
+</body>
+</html>
